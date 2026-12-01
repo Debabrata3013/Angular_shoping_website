@@ -1,0 +1,133 @@
+<section class="checkout-page">
+
+    <div class="checkout-container">
+
+        <h1>Checkout</h1>
+        <p class="checkout-subtitle">Complete your order</p>
+
+        @if (cartItems.length === 0) {
+
+        <div class="empty-checkout">
+            <h2>Your bag is empty</h2>
+            <p>Add some products before checkout.</p>
+
+            <a routerLink="/products" class="checkout-button">
+                Shop Now
+            </a>
+        </div>
+
+        } @else {
+
+        <div class="checkout-layout">
+
+            <form class="checkout-form" (ngSubmit)="placeOrder()">
+
+                <h2>Delivery Details</h2>
+
+                <div class="form-group">
+                    <label for="name">Full Name</label>
+                    <input id="name" name="name" [(ngModel)]="name" required placeholder="Enter your full name">
+                </div>
+
+                <div class="form-group">
+                    <label for="email">Email</label>
+                    <input type="email" id="email" name="email" [(ngModel)]="email" required
+                        placeholder="Enter your email">
+                </div>
+
+                <div class="form-group">
+                    <label for="phone">Mobile Number</label>
+                    <input type="tel" id="phone" name="phone" [(ngModel)]="phone" required
+                        placeholder="Enter your mobile number">
+                </div>
+
+                <div class="form-group">
+                    <label for="address">Address</label>
+                    <textarea id="address" name="address" [(ngModel)]="address" required
+                        placeholder="House number, street, area" rows="3"></textarea>
+                </div>
+
+                <div class="form-row">
+
+                    <div class="form-group">
+                        <label for="city">City</label>
+                        <input id="city" name="city" [(ngModel)]="city" required placeholder="City">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="state">State</label>
+                        <input id="state" name="state" [(ngModel)]="state" required placeholder="State">
+                    </div>
+
+                </div>
+
+                <div class="form-group">
+                    <label for="pincode">PIN Code</label>
+                    <input id="pincode" name="pincode" [(ngModel)]="pincode" required placeholder="Enter PIN code">
+                </div>
+
+                <h2 class="payment-heading">Payment Method</h2>
+
+                <div class="payment-option">
+                    <label>
+                        <input type="radio" name="payment" value="Cash on Delivery" [(ngModel)]="payment">
+                        Cash on Delivery
+                    </label>
+                </div>
+
+                <div class="payment-option">
+                    <label>
+                        <input type="radio" name="payment" value="Demo Online Payment" [(ngModel)]="payment">
+                        Demo Online Payment
+                    </label>
+                </div>
+
+                <button type="submit" class="place-order-button">
+                    Place Order
+                </button>
+
+            </form>
+
+            <div class="order-summary">
+
+                <h2>Order Summary</h2>
+
+                @for (item of cartItems; track item.id) {
+
+                @if (shop.getProductById(item.id); as product) {
+
+                <div class="summary-product">
+
+                    <div>
+                        <p>{{ product.name }}</p>
+                        <small>Quantity: {{ item.qty }}</small>
+                    </div>
+
+                    <strong>
+                        {{ shop.rupee(product.price * item.qty) }}
+                    </strong>
+
+                </div>
+
+                }
+
+                }
+
+                <div class="summary-total">
+                    <span>Total</span>
+                    <strong>{{ shop.rupee(total) }}</strong>
+                </div>
+
+                <p class="secure-note">
+                    Demo checkout for your Angular practice project.
+                </p>
+
+            </div>
+
+        </div>
+
+        }
+
+    </div>
+
+</section>

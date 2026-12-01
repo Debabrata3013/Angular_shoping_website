@@ -1,0 +1,128 @@
+<section class="auth-page">
+
+    <div class="auth-card">
+
+        <a routerLink="/" class="auth-logo">
+            Electro<span>Shop</span>
+        </a>
+
+        <h1>Create Account</h1>
+
+        <p class="auth-subtitle">
+            Register to start shopping
+        </p>
+
+        <form (ngSubmit)="register()">
+
+            <div class="form-group">
+                <label for="name">Full Name</label>
+
+                <input type="text" id="name" name="name" [(ngModel)]="name" placeholder="Enter your full name" required>
+            </div>
+
+            <div class="form-group">
+                <label for="email">Email Address</label>
+
+                <input type="email" id="email" name="email" [(ngModel)]="email" placeholder="Enter your email" required>
+            </div>
+
+            <div class="form-group">
+                <label for="password">Password</label>
+
+
+                <!-- Enter Password -->
+                <div class="password-field">
+
+                    <input [type]="showPassword ? 'text' : 'password'" name="password" placeholder="Enter Password"
+                        [(ngModel)]="password" #passwordField="ngModel" required minlength="8"
+                        pattern="(?=.*[a-z])(?=.*[A-Z])(?=.*[0-9])(?=.*[^A-Za-z0-9]).{8,}" autocomplete="new-password">
+
+                    <button type="button" class="password-toggle" (click)="showPassword = !showPassword"
+                        [attr.aria-label]="showPassword ? 'Hide password' : 'Show password'">
+
+                        <svg viewBox="0 0 512 512">
+                            @if (!showPassword) {
+                            <path
+                                d="M256.1 144.8c56.2 0 101.9 45.3 101.9 101.1 0 13.1-2.6 25.5-7.3 37l59.5 59c30.8-25.5 55-58.4 69.9-96-35.3-88.7-122.3-151.6-224.2-151.6-28.5 0-55.8 5.1-81.1 14.1l44 43.7c11.6-4.6 24.1-7.3 37.3-7.3zM52.4 89.7l46.5 46.1 9.4 9.3c-33.9 26-60.4 60.8-76.3 100.8 35.2 88.7 122.2 151.6 224.1 151.6 31.6 0 61.7-6.1 89.2-17l8.6 8.5 59.7 59 25.9-25.7L78.2 64 52.4 89.7zM165 201.4l31.6 31.3c-1 4.2-1.6 8.7-1.6 13.1 0 33.5 27.3 60.6 61.1 60.6 4.5 0 9-.6 13.2-1.6l31.6 31.3c-13.6 6.7-28.7 10.7-44.8 10.7-56.2 0-101.9-45.3-101.9-101.1 0-15.8 4.1-30.7 10.8-44.3zm87.8-15.7l64.2 63.7.4-3.2c0-33.5-27.3-60.6-61.1-60.6l-3.5.1z">
+                            </path>
+                            } @else {
+                            <path
+                                d="M256 105c-101.8 0-188.4 62.4-224 151 35.6 88.6 122.2 151 224 151s188.4-62.4 224-151c-35.6-88.6-122.2-151-224-151zm0 251.7c-56 0-101.8-45.3-101.8-100.7S200 155.3 256 155.3 357.8 200.6 357.8 256 312 356.7 256 356.7zm0-161.1c-33.6 0-61.1 27.2-61.1 60.4s27.5 60.4 61.1 60.4 61.1-27.2 61.1-60.4-27.5-60.4-61.1-60.4z">
+                            </path>
+                            }
+                        </svg>
+                    </button>
+
+                </div>
+
+                <!-- Password validation messages -->
+                @if (passwordField.touched && passwordField.invalid) {
+                <div class="password-error">
+                    @if (passwordField.errors?.['required']) {
+                    <small>Password is required.</small>
+                    } @else {
+                    <small>
+                        Password must be at least 8 characters and include uppercase,
+                        lowercase, number and special character.
+                    </small>
+                    }
+                </div>
+                }
+
+            </div>
+
+            <div class="form-group">
+                <label for="confirmPassword">Confirm Password</label>
+
+
+                <!-- Confirm Password -->
+                <div class="password-field">
+
+                    <input [type]="showConfirmPassword ? 'text' : 'password'" name="confirmPassword"
+                        placeholder="Confirm Password" [(ngModel)]="confirmPassword" #confirmPasswordField="ngModel"
+                        required autocomplete="new-password">
+
+                    <button type="button" class="password-toggle" (click)="showConfirmPassword = !showConfirmPassword"
+                        [attr.aria-label]="showConfirmPassword ? 'Hide confirm password' : 'Show confirm password'">
+
+                        <svg viewBox="0 0 512 512">
+                            @if (!showConfirmPassword) {
+                            <path
+                                d="M256.1 144.8c56.2 0 101.9 45.3 101.9 101.1 0 13.1-2.6 25.5-7.3 37l59.5 59c30.8-25.5 55-58.4 69.9-96-35.3-88.7-122.3-151.6-224.2-151.6-28.5 0-55.8 5.1-81.1 14.1l44 43.7c11.6-4.6 24.1-7.3 37.3-7.3zM52.4 89.7l46.5 46.1 9.4 9.3c-33.9 26-60.4 60.8-76.3 100.8 35.2 88.7 122.2 151.6 224.1 151.6 31.6 0 61.7-6.1 89.2-17l8.6 8.5 59.7 59 25.9-25.7L78.2 64 52.4 89.7zM165 201.4l31.6 31.3c-1 4.2-1.6 8.7-1.6 13.1 0 33.5 27.3 60.6 61.1 60.6 4.5 0 9-.6 13.2-1.6l31.6 31.3c-13.6 6.7-28.7 10.7-44.8 10.7-56.2 0-101.9-45.3-101.9-101.1 0-15.8 4.1-30.7 10.8-44.3zm87.8-15.7l64.2 63.7.4-3.2c0-33.5-27.3-60.6-61.1-60.6l-3.5.1z">
+                            </path>
+                            } @else {
+                            <path
+                                d="M256 105c-101.8 0-188.4 62.4-224 151 35.6 88.6 122.2 151 224 151s188.4-62.4 224-151c-35.6-88.6-122.2-151-224-151zm0 251.7c-56 0-101.8-45.3-101.8-100.7S200 155.3 256 155.3 357.8 200.6 357.8 256 312 356.7 256 356.7zm0-161.1c-33.6 0-61.1 27.2-61.1 60.4s27.5 60.4 61.1 60.4 61.1-27.2 61.1-60.4-27.5-60.4-61.1-60.4z">
+                            </path>
+                            }
+                        </svg>
+                    </button>
+
+                </div>
+
+                @if (confirmPasswordField.touched && confirmPassword !== password) {
+                <small class="password-error">
+                    Passwords do not match.
+                </small>
+                }
+
+
+            </div>
+
+            <button type="submit"
+                [disabled]="passwordField.invalid || confirmPasswordField.invalid || password !== confirmPassword">
+
+                Create Account
+
+            </button>
+
+        </form>
+
+        <p class="auth-bottom">
+            Already have an account?
+            <a routerLink="/login">Login</a>
+        </p>
+
+    </div>
+
+</section>

@@ -1,0 +1,78 @@
+<section class="success-page">
+
+    @if (order) {
+
+    <div class="success-card">
+
+        <div class="success-icon">✓</div>
+
+        <h1>Order Placed Successfully!</h1>
+
+        <p class="success-message">
+            Thank you for shopping with ElectroShop.
+        </p>
+
+        <div class="order-details">
+
+            <div>
+                <span>Order Number</span>
+                <strong>{{ order.orderId }}</strong>
+            </div>
+
+            <div>
+                <span>Order Date</span>
+                <strong>{{ order.date }}</strong>
+            </div>
+
+            <div>
+                <span>Payment Method</span>
+                <strong>{{ order.customer.payment }}</strong>
+            </div>
+
+            <div>
+                <span>Order Total</span>
+                <strong>{{ shop.rupee(order.total) }}</strong>
+            </div>
+
+            <div>
+                <span>Status</span>
+                <strong class="order-status">{{ order.status }}</strong>
+            </div>
+
+        </div>
+
+        <h2>Delivery Address</h2>
+
+        <p class="delivery-address">
+            {{ order.customer.name }}<br>
+            {{ order.customer.address }}<br>
+            {{ order.customer.city }},
+            {{ order.customer.state }} - {{ order.customer.pincode }}<br>
+            Phone: {{ order.customer.phone }}
+        </p>
+
+        <a routerLink="/products" class="continue-shopping">
+            Continue Shopping
+        </a>
+
+    </div>
+
+    } @else {
+
+    <div class="success-card">
+
+        <h1>No Order Found</h1>
+
+        <p>
+            Please place an order first.
+        </p>
+
+        <a routerLink="/products" class="continue-shopping">
+            Go to Products
+        </a>
+
+    </div>
+
+    }
+
+</section>

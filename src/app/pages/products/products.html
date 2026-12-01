@@ -1,0 +1,141 @@
+
+<main class="section">
+
+    <div class="section-head">
+        <div>
+            <p class="eyebrow">OUR COLLECTION</p>
+            <h2>All Products</h2>
+        </div>
+    </div>
+
+    <!-- Search and Filter Section -->
+    <div class="product-filters">
+
+        <!-- Search -->
+        <div class="filter-search">
+            <input
+                type="text"
+                placeholder="Search products..."
+                [(ngModel)]="searchTerm">
+        </div>
+
+        <!-- Category Filter -->
+        <div class="filter-category">
+            <select [(ngModel)]="selectedCategory">
+                @for (category of categories; track category) {
+                    <option [value]="category">
+                        {{ category }}
+                    </option>
+                }
+            </select>
+        </div>
+
+        <!-- Price Sorting -->
+        <div class="filter-sort">
+            <select [(ngModel)]="sortOrder">
+                <option value="">Sort by price</option>
+                <option value="low-high">Price: Low to High</option>
+                <option value="high-low">Price: High to Low</option>
+            </select>
+        </div>
+
+        <!-- Clear Filters -->
+        <button class="clear-filter-btn" (click)="clearFilters()">
+            Clear Filters
+        </button>
+
+    </div>
+
+    <!-- Product Count -->
+    <p class="product-count">
+        Showing {{ filteredProducts.length }} products
+    </p>
+
+    <!-- Product Grid -->
+    <div class="product-grid">
+
+        @for (product of filteredProducts; track product.id) {
+
+        <article class="card">
+
+            <div class="card-image">
+
+                <a
+                    [routerLink]="['/product-details']"
+                    [queryParams]="{id: product.id}">
+
+                    <img
+                        [src]="product.img"
+                        [alt]="product.name"
+                        (error)="$any($event.target).src = product.fallback">
+
+                </a>
+
+                @if (product.tag) {
+                    <span class="tag">{{ product.tag }}</span>
+                }
+
+                <button
+                    class="heart"
+                    [class.saved]="shop.isWishlisted(product.id)"
+                    (click)="toggleWishlist(product.id)">
+
+                    {{ shop.isWishlisted(product.id) ? '♥' : '♡' }}
+
+                </button>
+
+            </div>
+
+            <div class="card-info">
+
+                <small>{{ product.category }}</small>
+
+                <a
+                    class="card-name"
+                    [routerLink]="['/product-details']"
+                    [queryParams]="{id: product.id}">
+
+                    {{ product.name }}
+
+                </a>
+
+                <div class="price">
+                    <b>{{ shop.rupee(product.price) }}</b>
+                    <del>{{ shop.rupee(product.old) }}</del>
+                </div>
+
+                <button
+                    class="add-btn"
+                    (click)="addToCart(product.id)">
+
+                    Add to bag <span>+</span>
+
+                </button>
+
+            </div>
+
+        </article>
+
+        }
+
+        <!-- No Products Found -->
+        @if (filteredProducts.length === 0) {
+
+            <div class="no-products">
+                <h3>No products found</h3>
+                <p>Try another product name or category.</p>
+
+                <button
+                    class="clear-filter-btn"
+                    (click)="clearFilters()">
+
+                    Show All Products
+
+                </button>
+            </div>
+
+        }
+
+    </div>
+
+</main>

@@ -1,0 +1,85 @@
+<section class="wishlist-page">
+
+    <div class="wishlist-container">
+
+        <h1>My Wishlist</h1>
+
+        <p class="wishlist-subtitle">
+            Your favourite products, saved in one place
+        </p>
+
+        @if (products.length === 0) {
+
+        <div class="empty-wishlist">
+
+            <div class="wishlist-icon">♡</div>
+
+            <h2>Your wishlist is empty</h2>
+
+            <p>
+                Save products you love and find them here later.
+            </p>
+
+            <a routerLink="/products" class="shop-btn">
+                Explore Products
+            </a>
+
+        </div>
+
+        } @else {
+
+        <div class="wishlist-grid">
+
+            @for (product of products; track product.id) {
+
+            <div class="wishlist-card">
+
+                <a [routerLink]="['/product-details']" [queryParams]="{ id: product.id }" class="product-image-link">
+                    <img
+    [src]="product.img.startsWith('http') ? product.img : '/' + product.img.replace(/^\/+/, '')"
+    [alt]="product.name"
+    class="wishlist-image"
+    (error)="onImageError($event, product.fallback)"
+>
+                </a>
+
+                <button type="button" class="remove-wishlist" (click)="removeFromWishlist(product.id)"
+                    title="Remove from wishlist">
+                    ×
+                </button>
+
+                <div class="product-info">
+
+                    <p class="product-category">
+                        {{ product.category }}
+                    </p>
+
+                    <a [routerLink]="['/product-details']" [queryParams]="{ id: product.id }" class="product-name">
+                        {{ product.name }}
+                    </a>
+
+                    <div class="product-price">
+                        <strong>{{ shop.rupee(product.price) }}</strong>
+
+                        @if (product.old > product.price) {
+                        <del>{{ shop.rupee(product.old) }}</del>
+                        }
+                    </div>
+
+                    <button type="button" class="add-to-bag" (click)="addToCart(product.id)">
+                        Add to Bag
+                    </button>
+
+                </div>
+
+            </div>
+
+            }
+
+        </div>
+
+        }
+
+    </div>
+
+</section>

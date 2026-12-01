@@ -1,0 +1,133 @@
+
+
+<main>
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="hero-copy">
+            <p class="eyebrow">YOUR EVERYDAY TECH STORE</p>
+
+            <h1>
+                Find your next
+                <br>
+                <span id="myText"></span>
+            </h1>
+
+            <p>Discover technology and essentials for your everyday life.</p>
+
+            <a class="btn dark" routerLink="/products">
+                Shop all products →
+            </a>
+        </div>
+
+        <div class="hero-photo"><img src="images/background.png" alt="Featured products"
+        onerror="this.onerror=null;this.src='https://images.unsplash.com/photo-1498049794561-7780e7231661?auto=format&fit=crop&w=1200&q=80'">
+        <div class="photo-label">Fresh finds · Everyday essentials</div>
+    </div>
+    </section>
+
+    <!-- Categories -->
+    <section class="section">
+        <div class="section-head">
+            <div>
+                <p class="eyebrow">EXPLORE</p>
+                <h2>Shop by category</h2>
+            </div>
+
+            <a routerLink="/products">View all →</a>
+        </div>
+
+        <div class="categories">
+            <a [routerLink]="['/products']" [queryParams]="{category:'Phones'}">📱 <b>Phones</b></a>
+            <a [routerLink]="['/products']" [queryParams]="{category:'Audio'}" >🎧 <b>Audio</b></a>
+            <a [routerLink]="['/products']" [queryParams]="{category:'Laptops'}" >💻 <b>Laptops</b></a>
+            <a [routerLink]="['/products']" [queryParams]="{category:'Home'}" >🏠 <b>Home tech</b></a>
+            <a [routerLink]="['/products']" [queryParams]="{category:'Accessories'}" >⌚ <b>Accessories</b></a>
+        </div>
+    </section>
+
+    <!-- Trending Products -->
+    <section class="section">
+        <div class="section-head">
+            <div>
+                <p class="eyebrow">POPULAR PICKS</p>
+                <h2>Trending products</h2>
+            </div>
+
+            <a routerLink="/products">Shop collection →</a>
+        </div>
+
+        <div class="product-grid">
+
+            @for (product of products; track product.id) {
+            <article class="card">
+
+                <div class="card-image">
+                    <a [routerLink]="['/product-details']" [queryParams]="{id: product.id}">
+                        <img [src]="product.img" [alt]="product.name"
+                            (error)="$any($event.target).src = product.fallback">
+                    </a>
+
+                    @if (product.tag) {
+                    <span class="tag">{{ product.tag }}</span>
+                    }
+
+                    <button class="heart" [class.saved]="shop.isWishlisted(product.id)"
+                        (click)="toggleWishlist(product.id)">
+                        {{ shop.isWishlisted(product.id) ? '♥' : '♡' }}
+                    </button>
+                </div>
+
+                <div class="card-info">
+                    <small>{{ product.category }}</small>
+
+                    <a class="card-name" [routerLink]="['/product-details']" [queryParams]="{id: product.id}">
+                        {{ product.name }}
+                    </a>
+
+                    <div class="price">
+                        <b>{{ shop.rupee(product.price) }}</b>
+                        <del>{{ shop.rupee(product.old) }}</del>
+                    </div>
+
+                    <button class="add-btn" (click)="addToCart(product.id)">
+                        Add to bag <span>+</span>
+                    </button>
+                </div>
+
+            </article>
+            }
+
+        </div>
+    </section>
+
+    <!-- Promotional Section -->
+    <section class="wide-promo">
+        <div>
+            <p class="eyebrow">A LITTLE UPGRADE GOES A LONG WAY</p>
+            <h2>Good tech.<br>Better everyday.</h2>
+            <a class="btn light" routerLink="/products">
+                Explore collection →
+            </a>
+        </div>
+
+        <img src="images/image1.png" alt="Product collection">
+    </section>
+
+    <!-- Benefits -->
+    <section class="benefits">
+        <div>
+            🚚 <b>Delivery details</b>
+            <small>Shown during checkout</small>
+        </div>
+
+        <div>
+            ♡ <b>Save favourites</b>
+            <small>Use your wishlist</small>
+        </div>
+
+        <div>
+            🔒 <b>Demo checkout</b>
+            <small>No real payment</small>
+        </div>
+    </section>
+</main>

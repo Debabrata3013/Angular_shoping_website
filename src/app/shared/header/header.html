@@ -1,0 +1,120 @@
+<header class="site-header">
+
+    <!-- Top Header -->
+    <div class="header-main">
+
+        <!-- Logo -->
+        <a routerLink="/" class="brand">
+    <span class="brand-icon">E</span>
+    <span class="brand-name">
+        Electro<span class="brand-light">Shop</span>
+    </span>
+</a>
+
+        <!-- Search Bar -->
+        
+<form class="header-search" (ngSubmit)="searchProducts()">
+
+    <div class="header-search-autocomplete">
+
+        <input
+            type="text"
+            placeholder="Search products..."
+            [(ngModel)]="searchText"
+            name="search"
+            autocomplete="off">
+
+        @if (searchSuggestions.length > 0) {
+            <div class="search-suggestions">
+
+                @for (product of searchSuggestions; track product.id) {
+                    <button
+                        type="button"
+                        class="search-suggestion-item"
+                        (click)="selectSuggestion(product)">
+
+                        <span>{{ product.name }}</span>
+
+                        <small>{{ product.category }}</small>
+
+                    </button>
+                }
+
+            </div>
+        }
+
+    </div>
+
+    
+
+    <button type="submit" aria-label="Search">
+        🔍
+    </button>
+
+</form>
+
+
+        <!-- Header Actions -->
+        <div class="header-actions">
+
+            <button type="button" class="header-action" (click)="logout()">
+                <span>↪</span>
+                <small>Logout</small>
+            </button>
+
+            <!-- Account -->
+            <a routerLink="/login" class="header-action">
+                <span>♙</span>
+                <small>Account</small>
+            </a>
+
+            <!-- Wishlist -->
+            <a routerLink="/wishlist" class="header-action">
+                <span>♡</span>
+                <small>
+                    Wishlist {{ wishlistCount }}
+                </small>
+            </a>
+
+            <!-- Bag -->
+            <a routerLink="/cart" class="header-action">
+                <span>▢</span>
+                <small>
+                    Bag {{ cartCount }}
+                </small>
+            </a>
+
+        </div>
+
+    </div>
+
+    <!-- Navigation -->
+    
+
+<nav class="nav">
+
+    <a routerLink="/">Home</a>
+
+    <a routerLink="/products">All Products</a>
+
+    <a (click)="openCategory('Phones')">Phones</a>
+
+    <a (click)="openCategory('Audio')">Audio</a>
+
+    <a (click)="openCategory('Laptops')">Laptops</a>
+
+    <a (click)="openCategory('Home Appliances')">
+        Home Appliances
+    </a>
+
+    <a (click)="openCategory('Accessories')">
+        Accessories
+    </a>
+
+    <a routerLink="/orders">My Orders</a>
+
+</nav>
+
+
+
+</header>

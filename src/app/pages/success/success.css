@@ -1,0 +1,134 @@
+.success-page {
+    min-height: 80vh;
+    padding: 50px 20px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    background: #f8f9fa;
+}
+
+.success-card {
+    width: 100%;
+    max-width: 650px;
+
+    padding: 40px;
+    background: #fff;
+
+    border-radius: 12px;
+    box-shadow: 0 5px 25px rgba(0, 0, 0, 0.08);
+}
+
+.success-icon {
+    width: 65px;
+    height: 65px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    margin: 0 auto 25px;
+
+    background: #16a34a;
+    color: #fff;
+
+    border-radius: 50%;
+    font-size: 35px;
+    font-weight: bold;
+}
+
+.success-card h1 {
+    text-align: center;
+    font-size: 28px;
+    color: #222;
+    margin-bottom: 12px;
+}
+
+.success-message {
+    text-align: center;
+    color: #777;
+    margin-bottom: 30px;
+}
+
+.order-details {
+    background: #f8f9fa;
+    padding: 20px;
+    border-radius: 8px;
+    margin: 25px 0;
+}
+
+.order-details div {
+    display: flex;
+    justify-content: space-between;
+    gap: 15px;
+
+    padding: 12px 0;
+    border-bottom: 1px solid #eee;
+}
+
+.order-details div:last-child {
+    border-bottom: none;
+}
+
+.order-details span {
+    color: #777;
+    font-size: 14px;
+}
+
+.order-details strong {
+    text-align: right;
+    color: #222;
+    font-size: 14px;
+}
+
+.order-status {
+    color: #16a34a !important;
+}
+
+.success-card h2 {
+    font-size: 20px;
+    margin-bottom: 15px;
+}
+
+.delivery-address {
+    color: #555;
+    line-height: 1.8;
+    margin-bottom: 25px;
+}
+
+.continue-shopping {
+    display: block;
+    text-align: center;
+
+    padding: 15px;
+    background: #111;
+    color: #fff;
+
+    border-radius: 6px;
+    text-decoration: none;
+    font-weight: 600;
+}
+
+.continue-shopping:hover {
+    background: #333;
+}
+
+@media (max-width: 500px) {
+    .success-card {
+        padding: 25px 20px;
+    }
+
+    .success-card h1 {
+        font-size: 23px;
+    }
+
+    .order-details div {
+        flex-direction: column;
+        gap: 5px;
+    }
+
+    .order-details strong {
+        text-align: left;
+    }
+}

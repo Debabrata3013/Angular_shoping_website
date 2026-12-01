@@ -1,0 +1,127 @@
+<section class="cart-page">
+
+    <div class="cart-container">
+
+        <h1>My Shopping Bag</h1>
+
+        <p class="cart-subtitle">
+            Review your selected products
+        </p>
+
+        @if (cartItems.length === 0) {
+
+        <div class="empty-cart">
+
+            <div class="empty-icon">🛍️</div>
+
+            <h2>Your bag is empty</h2>
+
+            <p>
+                Looks like you haven't added anything to your bag yet.
+            </p>
+
+            <a routerLink="/products" class="shop-btn">
+                Continue Shopping
+            </a>
+
+        </div>
+
+        } @else {
+
+        <div class="cart-layout">
+
+            <div class="cart-items">
+
+                @for (item of cartItems; track item.id) {
+
+                @if ($any(shop.getProductById(item.id)); as product) {
+
+                <div class="cart-item">
+
+                    <img
+    [src]="product.img.startsWith('http') ? product.img : '/' + product.img.replace(/^\/+/, '')"
+    [alt]="product.name"
+    class="cart-image"
+    (error)="onImageError($event, product.fallback)"
+>
+
+                    <div class="cart-info">
+
+                        <h3>{{ product.name }}</h3>
+
+                        <p class="cart-price">
+                            {{ shop.rupee(product.price) }}
+                        </p>
+
+                        <div class="quantity-control">
+
+                            <button type="button" (click)="decreaseQuantity(item.id, item.qty)">
+                                −
+                            </button>
+
+                            <span>{{ item.qty }}</span>
+
+                            <button type="button" (click)="increaseQuantity(item.id, item.qty)">
+                                +
+                            </button>
+
+                        </div>
+
+                    </div>
+
+                    <div class="cart-item-right">
+
+                        <strong>
+                            {{ shop.rupee(product.price * item.qty) }}
+                        </strong>
+
+                        <button type="button" class="remove-btn" (click)="removeItem(item.id)">
+                            Remove
+                        </button>
+
+                    </div>
+
+                </div>
+
+                }
+
+                }
+
+            </div>
+
+            <div class="cart-summary">
+
+                <h2>Order Summary</h2>
+
+                <div class="summary-row">
+                    <span>Subtotal</span>
+                    <span>{{ shop.rupee(getSubtotal()) }}</span>
+                </div>
+
+                <div class="summary-row">
+                    <span>Shipping</span>
+                    <span class="free-shipping">Free</span>
+                </div>
+
+                <div class="summary-row total-row">
+                    <strong>Total</strong>
+                    <strong>{{ shop.rupee(getTotal()) }}</strong>
+                </div>
+
+                <a routerLink="/checkout" class="checkout-btn">
+                    Proceed to Checkout
+                </a>
+
+                <a routerLink="/products" class="continue-link">
+                    Continue Shopping
+                </a>
+
+            </div>
+
+        </div>
+
+        }
+
+    </div>
+
+</section>

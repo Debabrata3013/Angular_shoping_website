@@ -1,0 +1,121 @@
+
+<main class="orders-page">
+
+    <div class="orders-heading">
+        <p class="eyebrow">YOUR ACCOUNT</p>
+        <h1>My Orders</h1>
+        <p>View your order history and purchase details.</p>
+    </div>
+
+    @if (orders.length === 0) {
+
+        <div class="empty-orders">
+
+            <div class="empty-icon">📦</div>
+
+            <h2>No orders yet</h2>
+
+            <p>
+                You haven't placed any orders.
+                Start shopping to see your orders here.
+            </p>
+
+            <a routerLink="/products" class="shop-btn">
+                Start Shopping
+            </a>
+
+        </div>
+
+    } @else {
+
+        <div class="orders-list">
+
+            @for (order of orders; track order.orderId) {
+
+                <article class="order-card">
+
+                    <div class="order-top">
+
+                        <div>
+                            <small>ORDER ID</small>
+                            <h3>{{ order.orderId }}</h3>
+                        </div>
+
+
+                        <span class="order-status">
+                            {{ order.status }}
+                        </span>
+
+                    </div>
+
+                    <div class="order-date">
+                        <span>Order Date:</span>
+                        {{ order.date }}
+                    </div>
+
+                    <div class="order-products">
+
+                        @for (item of order.items; track item.id) {
+
+                            @if (shop.getProductById(item.id); as product) {
+
+                                <div class="order-product">
+
+                                    <img
+                                        [src]="product.img"
+                                        [alt]="product.name"
+                                        (error)="$any($event.target).src = product.fallback">
+
+                                    <div class="order-product-info">
+
+                                        <h4>{{ product.name }}</h4>
+
+                                        <p>
+                                            Quantity: {{ item.qty }}
+                                        </p>
+
+                                        <b>
+                                            {{ shop.rupee(product.price * item.qty) }}
+                                        </b>
+
+                                    </div>
+
+                                </div>
+
+                            }
+
+                        }
+
+                    </div>
+
+                    <div class="order-bottom">
+
+                        <div>
+                            <small>Payment Method</small>
+                            <p>{{ order.customer.payment }}</p>
+                        </div>
+
+                        <div class="order-total">
+                            <small>Order Total</small>
+                            <h3>{{ shop.rupee(order.total) }}</h3>
+                        </div>
+
+                    </div>
+
+                    <!-- View Order Details -->
+<div class="view-order">
+    <a [routerLink]="['/orders', order.orderId]">
+        View Order Details →
+    </a>
+                </div>
+
+                </article>
+
+            }
+
+        </div>
+
+    }
+
+</main>
+

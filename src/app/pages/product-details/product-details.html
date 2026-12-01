@@ -1,0 +1,118 @@
+
+@if (product) {
+
+<main class="section">
+
+    <a routerLink="/products" class="back-link">
+        ← Back to Products
+    </a>
+
+    <div class="product-details">
+
+        <!-- Product Image -->
+        <div class="product-details-image">
+            <img
+                [src]="product.img"
+                [alt]="product.name"
+                (error)="$any($event.target).src = product.fallback">
+        </div>
+
+        <!-- Product Information -->
+        <div class="product-details-info">
+
+            <p class="category">
+                {{ product.category }}
+            </p>
+
+            <h1>{{ product.name }}</h1>
+
+            <!-- Price -->
+            <div class="price">
+                {{ shop.rupee(product.price) }}
+
+                <span class="old-price">
+                    {{ shop.rupee(product.old) }}
+                </span>
+            </div>
+
+            <!-- Description -->
+            <p class="description">
+                {{ product.desc }}
+            </p>
+
+            <!-- Stock -->
+            <p class="product-stock">
+                ● In stock (demo)
+            </p>
+
+            <!-- Wishlist -->
+            <button
+                type="button"
+                class="wishlist-button"
+                [class.saved]="shop.isWishlisted(product.id)"
+                (click)="toggleWishlist()">
+
+                {{ shop.isWishlisted(product.id) ? '♥' : '♡' }}
+
+                {{ shop.isWishlisted(product.id)
+                    ? 'Wishlisted'
+                    : 'Add to Wishlist' }}
+
+            </button>
+
+            <!-- Add to Bag and Buy Now -->
+            <div class="product-action-buttons">
+
+                <button
+                    type="button"
+                    class="add-to-bag-button"
+                    (click)="addToCart()">
+
+                    Add to Bag
+
+                </button>
+
+                <button
+                    type="button"
+                    class="buy-now-btn"
+                    (click)="buyNow()">
+
+                    Buy Now
+
+                </button>
+
+            </div>
+
+            <!-- Product Features -->
+            <div class="product-features">
+
+                @for (feature of product.features; track feature) {
+                    <p>✓ {{ feature }}</p>
+                }
+
+            </div>
+
+            <!-- Cart Link -->
+            <a routerLink="/cart" class="go-to-cart">
+                Go to Cart →
+            </a>
+
+        </div>
+
+    </div>
+
+</main>
+
+} @else {
+
+<main class="section">
+
+    <h2>Product not found</h2>
+
+    <a routerLink="/products">
+        Continue Shopping
+    </a>
+
+</main>
+
+}

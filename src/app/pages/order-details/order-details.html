@@ -1,0 +1,106 @@
+
+<section class="order-details-page">
+
+    <a routerLink="/orders" class="back-link">
+        ← Back to My Orders
+    </a>
+
+    @if (order) {
+
+        <div class="order-details-card">
+
+            <h1>Order Details</h1>
+
+            <div class="order-info">
+
+                <p>
+                    <strong>Order ID:</strong>
+                    {{ order.orderId }}
+                </p>
+
+                <p>
+                    <strong>Status:</strong>
+                    {{ order.status || 'Order Placed' }}
+                </p>
+
+                <p>
+                    <strong>Order Date:</strong>
+                    {{ order.date || 'Not available' }}
+                </p>
+
+                <p>
+                    <strong>Payment:</strong>
+                    {{ order.customer?.payment || order.payment || 'Not specified' }}
+                </p>
+
+            </div>
+
+            <h2>Products</h2>
+
+            @for (item of order.items; track item.id) {
+
+                @if (shop.getProductById(item.id); as product) {
+
+                    <div class="order-product">
+
+                        <img
+                            [src]="product.img"
+                            [alt]="product.name"
+                            (error)="$any($event.target).src = product.fallback">
+
+                        <div class="product-info">
+
+                            <h3>{{ product.name }}</h3>
+
+                            <p>
+                                Quantity: {{ item.qty }}
+                            </p>
+
+                            <p>
+                                Price:
+                                {{ shop.rupee(product.price) }}
+                            </p>
+
+                            <p>
+                                Subtotal:
+                                {{ shop.rupee(product.price * item.qty) }}
+                            </p>
+
+                        </div>
+
+                    </div>
+
+                }
+
+            }
+
+            <div class="order-total">
+
+                <h2>
+                    Total:
+                    {{ shop.rupee(order.total) }}
+                </h2>
+
+            </div>
+
+        </div>
+
+    } @else {
+
+        <div class="empty-order">
+
+            <h2>Order Not Found</h2>
+
+            <p>
+                We couldn't find this order.
+            </p>
+
+            <a routerLink="/orders">
+                Go to My Orders
+            </a>
+
+        </div>
+
+    }
+
+</section>
